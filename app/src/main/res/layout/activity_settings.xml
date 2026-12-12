@@ -45,7 +45,7 @@
             android:paddingVertical="4dp"
             android:textColor="@color/velox_text_secondary"
             android:textSize="11.5sp"
-            tools:text="v1.0.0" />
+            tools:text="v2.0.0" />
     </LinearLayout>
 
     <ScrollView
@@ -54,19 +54,132 @@
         android:layout_weight="1"
         android:clipToPadding="false"
         android:paddingHorizontal="16dp"
-        android:paddingBottom="32dp">
+        android:paddingBottom="36dp">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- ========== SECTION 1: ASSISTANT MIUI 14 ========== -->
+            <!-- ========== SECTION 1: BUTTONLESS GESTURES MIUI 14 ========== -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="6dp"
                 android:layout_marginTop="8dp"
+                android:layout_marginBottom="8dp"
+                android:letterSpacing="0.04"
+                android:text="@string/section_gestures_miui"
+                android:textAllCaps="true"
+                android:textColor="?attr/colorPrimary"
+                android:textSize="11.5sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_settings_card"
+                android:orientation="vertical"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="8dp">
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/switchImmersive"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingVertical="6dp"
+                    android:text="@string/pref_immersive_fullscreen"
+                    android:textColor="@color/velox_text_primary"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="-6dp"
+                    android:layout_marginBottom="8dp"
+                    android:text="@string/pref_immersive_fullscreen_desc"
+                    android:textColor="@color/velox_text_secondary"
+                    android:textSize="12sp" />
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/switchGesturePill"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingVertical="6dp"
+                    android:text="@string/pref_gesture_pill"
+                    android:textColor="@color/velox_text_primary"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="-6dp"
+                    android:layout_marginBottom="8dp"
+                    android:text="@string/pref_gesture_pill_desc"
+                    android:textColor="@color/velox_text_secondary"
+                    android:textSize="12sp" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#14FFFFFF" />
+
+                <LinearLayout
+                    android:id="@+id/rowMiuiFsgGuide"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingVertical="12dp">
+
+                    <ImageView
+                        android:id="@+id/iconFsgStatus"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_warning" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/pref_miui_fsg_status"
+                            android:textColor="@color/velox_text_primary"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/subFsgStatus"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/pref_miui_fsg_off"
+                            android:textColor="@color/velox_text_secondary"
+                            android:textSize="12.5sp" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_chevron_right" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ========== SECTION 2: ASSISTANT MIUI 14 ANTI-KILL ========== -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:layout_marginTop="20dp"
                 android:layout_marginBottom="8dp"
                 android:letterSpacing="0.04"
                 android:text="@string/section_miui"
@@ -83,7 +196,6 @@
                 android:paddingHorizontal="16dp"
                 android:paddingVertical="8dp">
 
-                <!-- Row: Default Launcher -->
                 <LinearLayout
                     android:id="@+id/rowDefaultLauncher"
                     android:layout_width="match_parent"
@@ -138,7 +250,6 @@
                     android:layout_height="1dp"
                     android:background="#14FFFFFF" />
 
-                <!-- Row: MIUI Autostart -->
                 <LinearLayout
                     android:id="@+id/rowMiuiAutostart"
                     android:layout_width="match_parent"
@@ -183,7 +294,6 @@
                     android:layout_height="1dp"
                     android:background="#14FFFFFF" />
 
-                <!-- Row: MIUI Battery Saver -->
                 <LinearLayout
                     android:id="@+id/rowMiuiBattery"
                     android:layout_width="match_parent"
@@ -222,21 +332,9 @@
                         android:contentDescription="@null"
                         android:src="@drawable/ic_chevron_right" />
                 </LinearLayout>
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:layout_marginBottom="6dp"
-                    android:background="@drawable/bg_badge_chip"
-                    android:lineSpacingExtra="3dp"
-                    android:padding="10dp"
-                    android:text="@string/miui_gesture_note"
-                    android:textColor="@color/velox_text_secondary"
-                    android:textSize="12sp" />
             </LinearLayout>
 
-            <!-- ========== SECTION 2: APPEARANCE & AMOLED ========== -->
+            <!-- ========== SECTION 3: APPEARANCE & AMOLED 120HZ ========== -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -258,47 +356,167 @@
                 android:paddingHorizontal="16dp"
                 android:paddingVertical="8dp">
 
+                <!-- Picker: Clock Style -->
+                <LinearLayout
+                    android:id="@+id/rowClockStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingVertical="11dp">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/pref_clock_style"
+                            android:textColor="@color/velox_text_primary"
+                            android:textSize="15sp" />
+
+                        <TextView
+                            android:id="@+id/subClockStyle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/velox_text_secondary"
+                            android:textSize="12.5sp"
+                            tools:text="Pixel Minimal" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_chevron_right" />
+                </LinearLayout>
+
+                <!-- Picker: Icon Size -->
+                <LinearLayout
+                    android:id="@+id/rowIconSize"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingVertical="11dp">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/pref_icon_size"
+                            android:textColor="@color/velox_text_primary"
+                            android:textSize="15sp" />
+
+                        <TextView
+                            android:id="@+id/subIconSize"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/velox_text_secondary"
+                            android:textSize="12.5sp"
+                            tools:text="Standard (50 dp)" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_chevron_right" />
+                </LinearLayout>
+
+                <!-- Picker: Wallpaper Dim -->
+                <LinearLayout
+                    android:id="@+id/rowWallpaperDim"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingVertical="11dp">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/pref_wallpaper_dim"
+                            android:textColor="@color/velox_text_primary"
+                            android:textSize="15sp" />
+
+                        <TextView
+                            android:id="@+id/subWallpaperDim"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/velox_text_secondary"
+                            android:textSize="12.5sp"
+                            tools:text="Équilibré" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_chevron_right" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginVertical="4dp"
+                    android:background="#14FFFFFF" />
+
                 <com.google.android.material.materialswitch.MaterialSwitch
                     android:id="@+id/switchAmoled"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:paddingVertical="8dp"
+                    android:paddingVertical="6dp"
                     android:text="@string/pref_amoled_mode"
                     android:textColor="@color/velox_text_primary"
                     android:textSize="15sp" />
 
-                <TextView
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/switchBlur"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="-6dp"
-                    android:layout_marginBottom="8dp"
-                    android:text="@string/pref_amoled_mode_desc"
-                    android:textColor="@color/velox_text_secondary"
-                    android:textSize="12sp" />
+                    android:paddingVertical="6dp"
+                    android:text="@string/pref_blur_enabled"
+                    android:textColor="@color/velox_text_primary"
+                    android:textSize="15sp" />
 
                 <com.google.android.material.materialswitch.MaterialSwitch
                     android:id="@+id/switchMonochrome"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:paddingVertical="8dp"
+                    android:paddingVertical="6dp"
                     android:text="@string/pref_monochrome_icons"
                     android:textColor="@color/velox_text_primary"
                     android:textSize="15sp" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="-6dp"
-                    android:layout_marginBottom="8dp"
-                    android:text="@string/pref_monochrome_icons_desc"
-                    android:textColor="@color/velox_text_secondary"
-                    android:textSize="12sp" />
 
                 <com.google.android.material.materialswitch.MaterialSwitch
                     android:id="@+id/switchHomeLabels"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:paddingVertical="8dp"
+                    android:paddingVertical="6dp"
                     android:text="@string/pref_show_labels"
                     android:textColor="@color/velox_text_primary"
                     android:textSize="15sp" />
@@ -307,7 +525,7 @@
                     android:id="@+id/switchSystemStats"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:paddingVertical="8dp"
+                    android:paddingVertical="6dp"
                     android:text="@string/pref_show_system_stats"
                     android:textColor="@color/velox_text_primary"
                     android:textSize="15sp" />
@@ -316,13 +534,22 @@
                     android:id="@+id/switchGrid5Cols"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:paddingVertical="8dp"
+                    android:paddingVertical="6dp"
                     android:text="@string/pref_grid_columns"
+                    android:textColor="@color/velox_text_primary"
+                    android:textSize="15sp" />
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/switchCategories"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingVertical="6dp"
+                    android:text="@string/pref_drawer_categories"
                     android:textColor="@color/velox_text_primary"
                     android:textSize="15sp" />
             </LinearLayout>
 
-            <!-- ========== SECTION 3: SEARCH & GESTURES ========== -->
+            <!-- ========== SECTION 4: SEARCH & GESTURES ========== -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -344,11 +571,57 @@
                 android:paddingHorizontal="16dp"
                 android:paddingVertical="8dp">
 
+                <LinearLayout
+                    android:id="@+id/rowDoubleTapAction"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingVertical="11dp">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/pref_double_tap_action"
+                            android:textColor="@color/velox_text_primary"
+                            android:textSize="15sp" />
+
+                        <TextView
+                            android:id="@+id/subDoubleTapAction"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/velox_text_secondary"
+                            android:textSize="12.5sp"
+                            tools:text="Écran Veille AMOLED Noir Pur" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_chevron_right" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginVertical="4dp"
+                    android:background="#14FFFFFF" />
+
                 <com.google.android.material.materialswitch.MaterialSwitch
                     android:id="@+id/switchAutoKeyboard"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:paddingVertical="8dp"
+                    android:paddingVertical="6dp"
                     android:text="@string/pref_auto_keyboard"
                     android:textColor="@color/velox_text_primary"
                     android:textSize="15sp" />
@@ -357,17 +630,8 @@
                     android:id="@+id/switchAutoLaunch"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:paddingVertical="8dp"
+                    android:paddingVertical="6dp"
                     android:text="@string/pref_auto_launch_single"
-                    android:textColor="@color/velox_text_primary"
-                    android:textSize="15sp" />
-
-                <com.google.android.material.materialswitch.MaterialSwitch
-                    android:id="@+id/switchDoubleTapLock"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:paddingVertical="8dp"
-                    android:text="@string/pref_double_tap_lock"
                     android:textColor="@color/velox_text_primary"
                     android:textSize="15sp" />
 
@@ -375,13 +639,13 @@
                     android:id="@+id/switchSwipeDownNotif"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:paddingVertical="8dp"
+                    android:paddingVertical="6dp"
                     android:text="@string/pref_swipe_down_notif"
                     android:textColor="@color/velox_text_primary"
                     android:textSize="15sp" />
             </LinearLayout>
 
-            <!-- ========== SECTION 4: HIDDEN APPS & RESET ========== -->
+            <!-- ========== SECTION 5: BACKUP & HIDDEN APPS ========== -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -389,7 +653,7 @@
                 android:layout_marginTop="20dp"
                 android:layout_marginBottom="8dp"
                 android:letterSpacing="0.04"
-                android:text="@string/section_hidden"
+                android:text="@string/section_backup"
                 android:textAllCaps="true"
                 android:textColor="?attr/colorPrimary"
                 android:textSize="11.5sp"
@@ -419,6 +683,36 @@
                     android:background="#14FFFFFF" />
 
                 <TextView
+                    android:id="@+id/rowExportBackup"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:background="?attr/selectableItemBackground"
+                    android:gravity="center_vertical"
+                    android:text="@string/pref_export_backup"
+                    android:textColor="@color/velox_text_primary"
+                    android:textSize="15sp" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#14FFFFFF" />
+
+                <TextView
+                    android:id="@+id/rowImportBackup"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:background="?attr/selectableItemBackground"
+                    android:gravity="center_vertical"
+                    android:text="@string/pref_import_backup"
+                    android:textColor="@color/velox_text_primary"
+                    android:textSize="15sp" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#14FFFFFF" />
+
+                <TextView
                     android:id="@+id/rowResetLayout"
                     android:layout_width="match_parent"
                     android:layout_height="48dp"
@@ -429,7 +723,7 @@
                     android:textSize="15sp" />
             </LinearLayout>
 
-            <!-- ========== SECTION 5: HARDWARE DIAGNOSTICS ========== -->
+            <!-- ========== SECTION 6: HARDWARE DIAGNOSTICS ========== -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -457,8 +751,7 @@
                     android:fontFamily="monospace"
                     android:lineSpacingExtra="5dp"
                     android:textColor="@color/velox_text_secondary"
-                    android:textSize="12.5sp"
-                    tools:text="Appareil : Xiaomi Redmi Note 10 Pro\nSystème : Android 13 • MIUI 14.0.9\nÉcran : 120 Hz\nStockage : 18.4 / 64.0 Go libres\nRAM : 2.8 / 6.0 Go libres" />
+                    android:textSize="12.5sp" />
             </LinearLayout>
 
         </LinearLayout>

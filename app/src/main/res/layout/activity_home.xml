@@ -7,7 +7,7 @@
     android:background="@drawable/bg_scrim_home"
     tools:context=".ui.HomeActivity">
 
-    <!-- ==================== HOME LAYER ==================== -->
+    <!-- ==================== 1. HOME LAYER ==================== -->
     <LinearLayout
         android:id="@+id/homeLayer"
         android:layout_width="match_parent"
@@ -20,10 +20,10 @@
             android:id="@+id/widgetContainer"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="14dp"
             android:orientation="vertical"
             android:paddingHorizontal="6dp"
-            android:paddingVertical="8dp">
+            android:paddingVertical="6dp">
 
             <TextClock
                 android:id="@+id/homeClock"
@@ -38,7 +38,7 @@
                 android:shadowDy="2"
                 android:shadowRadius="6"
                 android:textColor="@color/velox_text_primary"
-                android:textSize="48sp" />
+                android:textSize="50sp" />
 
             <TextView
                 android:id="@+id/homeDate"
@@ -83,7 +83,7 @@
                 <View
                     android:layout_width="1dp"
                     android:layout_height="12dp"
-                    android:layout_marginHorizontal="10dp"
+                    android:layout_marginHorizontal="9dp"
                     android:background="#33FFFFFF" />
 
                 <ImageView
@@ -104,7 +104,7 @@
                 <View
                     android:layout_width="1dp"
                     android:layout_height="12dp"
-                    android:layout_marginHorizontal="10dp"
+                    android:layout_marginHorizontal="9dp"
                     android:background="#33FFFFFF" />
 
                 <ImageView
@@ -126,13 +126,13 @@
 
         </LinearLayout>
 
-        <!-- Pinned Home Favorites Grid (Middle Area) -->
+        <!-- Pinned Home Favorites + Folders Grid -->
         <FrameLayout
             android:id="@+id/homeCenterArea"
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
-            android:paddingVertical="12dp">
+            android:paddingVertical="10dp">
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/homeGridRecycler"
@@ -162,34 +162,43 @@
 
         </FrameLayout>
 
-        <!-- Pixel-Style Floating Search Pill -->
+        <!-- Pixel/HyperOS Floating Search Pill + Hub & Settings -->
         <LinearLayout
             android:id="@+id/homeSearchBar"
             android:layout_width="match_parent"
             android:layout_height="48dp"
-            android:layout_marginBottom="12dp"
+            android:layout_marginBottom="10dp"
             android:background="@drawable/bg_glass_pill"
             android:clickable="true"
             android:focusable="true"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingStart="16dp"
+            android:paddingStart="10dp"
             android:paddingEnd="8dp">
 
+            <ImageButton
+                android:id="@+id/homeHubButton"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/hub_title"
+                android:src="@drawable/ic_hub" />
+
             <ImageView
-                android:layout_width="20dp"
-                android:layout_height="20dp"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_marginStart="4dp"
                 android:contentDescription="@null"
                 android:src="@drawable/ic_search" />
 
             <TextView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
+                android:layout_marginStart="10dp"
                 android:layout_weight="1"
                 android:text="@string/search_hint"
                 android:textColor="@color/velox_text_secondary"
-                android:textSize="14.5sp" />
+                android:textSize="14sp" />
 
             <FrameLayout
                 android:id="@+id/homeSettingsButton"
@@ -224,16 +233,373 @@
         <LinearLayout
             android:id="@+id/dockContainer"
             android:layout_width="match_parent"
-            android:layout_height="76dp"
-            android:layout_marginBottom="10dp"
+            android:layout_height="74dp"
+            android:layout_marginBottom="6dp"
             android:background="@drawable/bg_glass_dock"
             android:gravity="center"
             android:orientation="horizontal"
             android:paddingHorizontal="8dp" />
 
+        <!-- HyperOS / Full-Screen Buttonless Bottom Gesture Pill -->
+        <FrameLayout
+            android:id="@+id/gesturePillBar"
+            android:layout_width="match_parent"
+            android:layout_height="20dp"
+            android:clickable="true"
+            android:focusable="true">
+
+            <View
+                android:layout_width="124dp"
+                android:layout_height="4.5dp"
+                android:layout_gravity="center"
+                android:background="@drawable/bg_gesture_pill" />
+        </FrameLayout>
+
     </LinearLayout>
 
-    <!-- ==================== 120HZ APP DRAWER LAYER ==================== -->
+    <!-- ==================== 2. VELOX HUB (MINUS-ONE SIDE PANEL) ==================== -->
+    <ScrollView
+        android:id="@+id/hubContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_drawer_sheet"
+        android:clickable="true"
+        android:clipToPadding="false"
+        android:elevation="14dp"
+        android:focusable="true"
+        android:paddingHorizontal="18dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="32dp">
+
+            <!-- Hub Header -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="14dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/hub_title"
+                        android:textColor="@color/velox_text_primary"
+                        android:textSize="24sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/hubSubtitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/velox_text_secondary"
+                        android:textSize="12.5sp"
+                        tools:text="Redmi Note 10 Pro • 120 Hz" />
+                </LinearLayout>
+
+                <ImageButton
+                    android:id="@+id/btnCloseHub"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/cancel"
+                    android:src="@drawable/ic_close" />
+            </LinearLayout>
+
+            <!-- Hardware Telemetry Card (Storage 64GB, RAM, Battery °C) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="14dp"
+                android:background="@drawable/bg_settings_card"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/hub_storage_title"
+                        android:textColor="@color/velox_text_primary"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/hubStorageText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/velox_text_secondary"
+                        android:textSize="12.5sp"
+                        tools:text="18.4 / 64.0 Go libres" />
+                </LinearLayout>
+
+                <ProgressBar
+                    android:id="@+id/hubStorageBar"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="6dp"
+                    android:layout_marginBottom="14dp"
+                    android:max="100"
+                    android:progressTint="?attr/colorPrimary" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/ram_label"
+                        android:textColor="@color/velox_text_primary"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/hubRamText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/velox_text_secondary"
+                        android:textSize="12.5sp"
+                        tools:text="2.8 / 6.0 Go libres" />
+                </LinearLayout>
+
+                <ProgressBar
+                    android:id="@+id/hubRamBar"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="6dp"
+                    android:layout_marginBottom="12dp"
+                    android:max="100"
+                    android:progressTint="@color/velox_ok" />
+
+                <TextView
+                    android:id="@+id/hubBatteryDetail"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/velox_text_secondary"
+                    android:textSize="12.5sp"
+                    tools:text="Batterie : 84% • 31.5 °C • Écran 120 Hz" />
+            </LinearLayout>
+
+            <!-- Quick System Shortcuts (2x2 Grid) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="14dp"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:id="@+id/hubBtnWifi"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_settings_card"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="14dp">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_wifi" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:text="@string/hub_wifi"
+                            android:textColor="@color/velox_text_primary"
+                            android:textSize="13.5sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/hubBtnBluetooth"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_settings_card"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="14dp">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_bluetooth" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:text="@string/hub_bluetooth"
+                            android:textColor="@color/velox_text_primary"
+                            android:textSize="13.5sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:id="@+id/hubBtnDisplay"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_settings_card"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="14dp">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_display" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:text="@string/hub_display_120"
+                            android:textColor="@color/velox_text_primary"
+                            android:textSize="13.5sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/hubBtnStorage"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_settings_card"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="14dp">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_storage" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:text="@string/hub_storage_btn"
+                            android:textColor="@color/velox_text_primary"
+                            android:textSize="13.5sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Instant Offline Quick Notes -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="14dp"
+                android:background="@drawable/bg_settings_card"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="@string/hub_quick_notes"
+                    android:textColor="@color/velox_text_primary"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/hubNoteInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@null"
+                    android:gravity="top|start"
+                    android:hint="@string/hub_quick_notes_hint"
+                    android:importantForAutofill="no"
+                    android:inputType="textMultiLine|textCapSentences"
+                    android:lineSpacingExtra="4dp"
+                    android:minLines="3"
+                    android:textColor="@color/velox_text_primary"
+                    android:textColorHint="@color/velox_text_secondary"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <!-- Top Frequent Apps inside Hub -->
+            <LinearLayout
+                android:id="@+id/hubFrequentCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_settings_card"
+                android:orientation="vertical"
+                android:padding="14dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="@string/most_used_label"
+                    android:textColor="@color/velox_text_primary"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:id="@+id/hubFrequentRow"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- ==================== 3. 120HZ APP DRAWER LAYER ==================== -->
     <LinearLayout
         android:id="@+id/drawerContainer"
         android:layout_width="match_parent"
@@ -260,13 +626,13 @@
                 android:background="@drawable/bg_handle_pill" />
         </FrameLayout>
 
-        <!-- Instant Search Input Pill -->
+        <!-- Instant Search + Calculator Input Pill -->
         <LinearLayout
             android:id="@+id/drawerSearchCard"
             android:layout_width="match_parent"
             android:layout_height="48dp"
             android:layout_marginHorizontal="16dp"
-            android:layout_marginBottom="10dp"
+            android:layout_marginBottom="8dp"
             android:background="@drawable/bg_glass_pill"
             android:gravity="center_vertical"
             android:orientation="horizontal"
@@ -314,6 +680,57 @@
                 android:src="@drawable/ic_settings" />
 
         </LinearLayout>
+
+        <!-- Instant Calculator Result Card (hidden unless search is a math expression) -->
+        <LinearLayout
+            android:id="@+id/calcResultCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/bg_calc_card"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="12dp"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/calcResultValue"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textColor="?attr/colorOnPrimaryContainer"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                tools:text="= 360" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/tap_to_copy"
+                android:textColor="?attr/colorOnPrimaryContainer"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- Automatic Smart Category Chips -->
+        <HorizontalScrollView
+            android:id="@+id/categoryScrollView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="6dp"
+            android:clipToPadding="false"
+            android:paddingHorizontal="16dp"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/categoryChipsRow"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal" />
+        </HorizontalScrollView>
 
         <!-- Most Used / Frequent Strip -->
         <LinearLayout
@@ -376,7 +793,6 @@
                 android:textSize="15sp"
                 android:visibility="gone" />
 
-            <!-- Right-Edge Thumb Alphabet Scroller -->
             <com.paulow.veloxlauncher.ui.AlphabetFastScroller
                 android:id="@+id/alphabetScroller"
                 android:layout_width="26dp"
@@ -385,7 +801,6 @@
                 android:layout_marginEnd="4dp"
                 android:paddingVertical="12dp" />
 
-            <!-- Floating Material You Letter Bubble -->
             <TextView
                 android:id="@+id/fastScrollBubble"
                 android:layout_width="60dp"
@@ -403,5 +818,112 @@
         </FrameLayout>
 
     </LinearLayout>
+
+    <!-- ==================== 4. FOLDER MODAL OVERLAY ==================== -->
+    <FrameLayout
+        android:id="@+id/folderOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#99000000"
+        android:clickable="true"
+        android:elevation="20dp"
+        android:focusable="true"
+        android:paddingHorizontal="24dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/folderCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:background="@drawable/bg_folder_popup"
+            android:clickable="true"
+            android:focusable="true"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="14dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/folderModalTitle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textColor="@color/velox_text_primary"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    tools:text="Outils" />
+
+                <TextView
+                    android:id="@+id/btnFolderRename"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="6dp"
+                    android:text="@string/action_rename_short"
+                    android:textColor="?attr/colorPrimary"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <ImageButton
+                    android:id="@+id/btnCloseFolder"
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/cancel"
+                    android:src="@drawable/ic_close" />
+            </LinearLayout>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/folderAppsRecycler"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:overScrollMode="never" />
+
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- ==================== 5. AMOLED PURE BLACK SLEEP SCREEN ==================== -->
+    <FrameLayout
+        android:id="@+id/amoledSleepOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#FF000000"
+        android:clickable="true"
+        android:elevation="24dp"
+        android:focusable="true"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <TextClock
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-thin"
+                android:format12Hour="h:mm"
+                android:format24Hour="HH:mm"
+                android:textColor="#44FFFFFF"
+                android:textSize="64sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/amoled_sleep_hint"
+                android:textColor="#33FFFFFF"
+                android:textSize="12sp" />
+        </LinearLayout>
+    </FrameLayout>
 
 </FrameLayout>

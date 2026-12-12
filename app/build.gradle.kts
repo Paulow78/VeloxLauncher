@@ -12,8 +12,8 @@ android {
         // Optimized for Android 13 (API 33 / MIUI 14.0.9), compatible back to Android 10 (API 29)
         minSdk = 29
         targetSdk = 34
-        versionCode = 2
-        versionName = "1.0.1"
+        versionCode = 3
+        versionName = "2.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = false

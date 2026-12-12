@@ -2,43 +2,54 @@
 <resources>
     <string name="app_name">Velox Launcher</string>
     <string name="settings_title">Paramètres Velox</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Annuler</string>
 
-    <!-- Accessibility -->
-    <string name="accessibility_service_label">Velox – Gestes MIUI (Verrouillage &amp; Notifications)</string>
-    <string name="accessibility_service_description">Utilisé uniquement pour verrouiller l\'écran au double-tap (tout en conservant le déverrouillage par empreinte) et abaisser le volet de notifications au glissement vers le bas. Aucune donnée personnelle n\'est lue ni collectée.</string>
-
-    <!-- Home & Search -->
-    <string name="search_hint">Rechercher une appli…</string>
-    <string name="drawer_search_hint">Taper pour lancer instantanément…</string>
+    <!-- Home, Hub & Search -->
+    <string name="search_hint">Rechercher une appli ou calculer…</string>
+    <string name="drawer_search_hint">Appli, acronyme ou calcul (ex: 24*15)…</string>
     <string name="most_used_label">Fréquentes</string>
-    <string name="all_apps_label">Toutes les applis</string>
     <string name="no_results">Aucune application trouvée</string>
-    <string name="home_empty_hint">Glissez vers le haut pour ouvrir vos applis.\nAppui long sur une icône pour l\'épingler ici.</string>
+    <string name="home_empty_hint">Glissez vers le haut pour vos applis, vers la droite pour le Velox Hub.\nAppui long sur une icône pour l\'épingler ou créer un dossier.</string>
+    <string name="tap_to_copy">Appuyer pour copier</string>
+    <string name="copied_result">Résultat copié : %1$s</string>
+    <string name="amoled_sleep_hint">Mode Veille AMOLED • Touchez pour réveiller</string>
 
-    <!-- Widget -->
-    <string name="storage_label">Stockage</string>
+    <!-- Velox Hub -->
+    <string name="hub_title">Velox Hub</string>
+    <string name="hub_storage_title">Stockage interne (64 Go)</string>
+    <string name="hub_wifi">Wi-Fi</string>
+    <string name="hub_bluetooth">Bluetooth</string>
+    <string name="hub_display_120">Écran 120 Hz</string>
+    <string name="hub_storage_btn">Stockage</string>
+    <string name="hub_quick_notes">Bloc-notes rapide (hors ligne)</string>
+    <string name="hub_quick_notes_hint">Notez une idée, une liste ou un rappel ici…</string>
     <string name="ram_label">RAM libre</string>
-    <string name="battery_charging">En charge</string>
-    <string name="storage_low_warning">Stockage 64 Go presque plein</string>
 
-    <!-- Context Menus -->
+    <!-- Context Menus & Folders -->
     <string name="action_pin_home">Épingler sur l\'accueil</string>
     <string name="action_unpin_home">Retirer de l\'accueil</string>
     <string name="action_pin_dock">Ajouter au dock</string>
     <string name="action_unpin_dock">Retirer du dock</string>
+    <string name="action_add_to_folder">Ajouter à un dossier</string>
+    <string name="action_remove_from_folder">Retirer du dossier</string>
+    <string name="action_new_folder_option">➕  Créer un nouveau dossier…</string>
+    <string name="action_create_folder">Nouveau dossier</string>
+    <string name="action_rename_folder">Renommer le dossier</string>
+    <string name="action_delete_folder">Supprimer le dossier</string>
+    <string name="action_rename_app">Renommer l\'application</string>
+    <string name="action_rename_short">Renommer</string>
+    <string name="reset_name">Nom d\'origine</string>
     <string name="action_hide_app">Masquer du tiroir</string>
-    <string name="action_unhide_app">Afficher dans le tiroir</string>
     <string name="action_app_info">Infos de l\'application</string>
-    <string name="action_uninstall">Désinstaller</string>
+    <string name="action_uninstall">Désinstaller (via MIUI)</string>
     <string name="action_change_wallpaper">Fond d\'écran</string>
     <string name="action_launcher_settings">Paramètres Velox</string>
-    <string name="action_miui_assistant">Assistant MIUI 14</string>
 
-    <!-- Gestures feedback -->
-    <string name="accessibility_needed_title">Activer les gestes natifs</string>
-    <string name="accessibility_needed_message">Pour verrouiller l\'écran au double-tap (sans désactiver votre empreinte latérale) et ouvrir le volet de notifications sur MIUI 14, activez le service d\'accessibilité Velox.</string>
-    <string name="open_accessibility_settings">Ouvrir Accessibilité</string>
-    <string name="cancel">Annuler</string>
+    <string name="folder_name_hint">Nom du dossier (ex: Outils, Réseaux)</string>
+    <string name="folder_created">Dossier « %1$s » créé</string>
+    <string name="folder_deleted">Dossier supprimé</string>
+    <string name="added_to_folder">Ajoutée dans « %1$s »</string>
     <string name="dock_full_message">Le dock est limité à 5 icônes. Retirez-en une d\'abord.</string>
     <string name="pinned_to_home">Épinglée sur l\'accueil</string>
     <string name="removed_from_home">Retirée de l\'accueil</string>
@@ -46,58 +57,67 @@
     <string name="removed_from_dock">Retirée du dock</string>
     <string name="app_hidden_toast">Application masquée (récupérable dans Paramètres)</string>
 
-    <!-- Settings sections -->
-    <string name="section_miui">Assistant Redmi Note 10 Pro &amp; MIUI 14</string>
-    <string name="section_appearance">Apparence &amp; AMOLED 120 Hz</string>
+    <!-- Settings Sections -->
+    <string name="section_gestures_miui">Navigation sans boutons (MIUI 14.0.9)</string>
+    <string name="section_miui">Assistant Redmi Note 10 Pro &amp; Anti-Kill</string>
+    <string name="section_appearance">Personnalisation &amp; AMOLED 120 Hz</string>
     <string name="section_behavior">Recherche &amp; Gestes</string>
-    <string name="section_hidden">Applications masquées</string>
+    <string name="section_backup">Sauvegarde &amp; Applications</string>
     <string name="section_diagnostics">Diagnostic matériel</string>
 
+    <!-- Buttonless Navigation Settings -->
+    <string name="pref_immersive_fullscreen">Mode plein écran sans boutons</string>
+    <string name="pref_immersive_fullscreen_desc">Masque la barre de boutons sur l\'accueil, le Hub et le tiroir</string>
+    <string name="pref_gesture_pill">Pilule gestuelle HyperOS en bas</string>
+    <string name="pref_gesture_pill_desc">Glissez vers le haut depuis la barre fine pour ouvrir le tiroir</string>
+    <string name="pref_miui_fsg_status">Barre 3 boutons système MIUI</string>
+    <string name="pref_miui_fsg_ok">Masquée globalement (force_fsg_nav_bar = 1)</string>
+    <string name="pref_miui_fsg_off">Active hors Velox • Appuyez pour le guide sans root</string>
+
+    <string name="miui_fsg_dialog_title">Gestes sans boutons dans tout MIUI 14</string>
+    <string name="miui_fsg_dialog_message">Sur MIUI 14.0.9, Xiaomi force le retour des 3 boutons dès qu\'un lanceur tiers est actif.\n\n1) Sur Velox, le mode immersif masque déjà la barre automatiquement.\n\n2) Pour masquer les 3 boutons dans TOUTES les applis sans root :\n• Installez une appli de gestes latéraux (ex : UbikiTouch ou Edge Gestures sur le Play Store) pour Retour / Accueil / Récents.\n• Exécutez cette commande via PC (ADB) ou Shizuku/LADB :\n\nadb shell settings put global force_fsg_nav_bar 1\n\nPour remettre les boutons si besoin :\nadb shell settings put global force_fsg_nav_bar 0</string>
+    <string name="btn_copy_enable_cmd">Copier activation</string>
+    <string name="btn_copy_restore_cmd">Copier restauration</string>
+    <string name="cmd_copied">Commande copiée dans le presse-papiers</string>
+
+    <!-- MIUI Anti-Kill -->
     <string name="pref_default_launcher">Lanceur par défaut</string>
     <string name="pref_default_launcher_ok">Velox est actif par défaut</string>
     <string name="pref_default_launcher_off">Appuyez pour définir Velox par défaut</string>
-
-    <string name="pref_accessibility">Gestes Double-Tap &amp; Notifications</string>
-    <string name="pref_accessibility_ok">Service actif (empreinte préservée)</string>
-    <string name="pref_accessibility_off">Appuyez pour activer dans Accessibilité</string>
-
     <string name="pref_miui_autostart">Démarrage automatique MIUI</string>
     <string name="pref_miui_autostart_desc">Empêche MIUI 14 de fermer Velox après un redémarrage</string>
-
     <string name="pref_miui_battery">Économiseur de batterie MIUI</string>
     <string name="pref_miui_battery_desc">Choisissez « Pas de restrictions » pour zéro rechargement</string>
 
-    <string name="miui_gesture_note">Note MIUI 14.0.9 : Velox n\'utilise aucune permission sensible (ni Internet, ni Accessibilité) pour éviter les faux positifs Play Protect. Glissez vers le haut pour le tiroir 120 Hz, vers le bas pour les notifications, et double-tapez pour la recherche instantanée.</string>
-
+    <!-- Appearance -->
+    <string name="pref_clock_style">Style d\'horloge</string>
+    <string name="pref_icon_size">Taille des icônes</string>
+    <string name="pref_wallpaper_dim">Assombrissement du fond d\'écran</string>
     <string name="pref_amoled_mode">Mode Noir Pur AMOLED</string>
-    <string name="pref_amoled_mode_desc">Fond #000000 pur pour économiser la batterie de la dalle AMOLED 120 Hz</string>
-
+    <string name="pref_amoled_mode_desc">Fond #000000 pur pour l\'autonomie de l\'écran AMOLED</string>
+    <string name="pref_blur_enabled">Flou GPU natif Android 13</string>
+    <string name="pref_blur_enabled_desc">Floute l\'arrière-plan derrière le tiroir, le Hub et les dossiers</string>
     <string name="pref_monochrome_icons">Icônes thématiques Material You</string>
-    <string name="pref_monochrome_icons_desc">Utilise les icônes monochromes Android 13 teintées selon le fond d\'écran</string>
-
+    <string name="pref_monochrome_icons_desc">Icônes monochromes Android 13 teintées selon le fond</string>
     <string name="pref_show_labels">Afficher les noms sur l\'accueil</string>
-    <string name="pref_show_labels_desc">Masquer pour un look encore plus épuré</string>
-
     <string name="pref_show_system_stats">Widget Stockage 64 Go &amp; RAM</string>
-    <string name="pref_show_system_stats_desc">Affiche batterie, stockage libre et RAM sur l\'accueil</string>
-
     <string name="pref_grid_columns">Grille d\'icônes (5 colonnes)</string>
-    <string name="pref_grid_columns_desc">Activé : 5 colonnes • Désactivé : 4 colonnes</string>
+    <string name="pref_drawer_categories">Catégories automatiques dans le tiroir</string>
 
+    <!-- Behavior -->
+    <string name="pref_double_tap_action">Action du double-tap sur l\'accueil</string>
     <string name="pref_auto_keyboard">Clavier auto à l\'ouverture du tiroir</string>
-    <string name="pref_auto_keyboard_desc">Tapez immédiatement pour trouver une application</string>
-
     <string name="pref_auto_launch_single">Lancement auto si 1 seul résultat</string>
-    <string name="pref_auto_launch_single_desc">Ouvre instantanément l\'appli dès que la recherche est unique</string>
-
-    <string name="pref_double_tap_lock">Double-tap = Recherche instantanée</string>
-    <string name="pref_double_tap_lock_desc">Tapotez 2 fois sur l\'accueil pour rechercher une appli</string>
-
     <string name="pref_swipe_down_notif">Glisser vers le bas = Notifications</string>
-    <string name="pref_swipe_down_notif_desc">Abaisse le centre de notifications d\'un geste</string>
 
+    <!-- Backup & Hidden -->
     <string name="pref_manage_hidden">Gérer les applications masquées</string>
     <string name="no_hidden_apps">Aucune application masquée</string>
-    <string name="reset_home_layout">Réinitialiser l\'accueil par défaut</string>
+    <string name="pref_export_backup">Exporter la configuration (presse-papiers)</string>
+    <string name="pref_import_backup">Importer depuis le presse-papiers</string>
+    <string name="backup_exported">Configuration copiée (JSON) dans le presse-papiers</string>
+    <string name="backup_imported">Configuration restaurée avec succès</string>
+    <string name="backup_import_error">Presse-papiers invalide : copiez d\'abord une sauvegarde Velox</string>
+    <string name="reset_home_layout">Réinitialiser l\'accueil et les dossiers</string>
     <string name="reset_done">Disposition réinitialisée</string>
 </resources>

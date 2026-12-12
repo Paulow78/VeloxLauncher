@@ -5,11 +5,21 @@ import android.os.UserHandle
 import java.text.Normalizer
 import java.util.Locale
 
+enum class AppCategory(val labelFr: String) {
+    ALL("Toutes"),
+    SOCIAL("Réseaux"),
+    MEDIA("Média"),
+    TOOLS("Outils"),
+    GAMES("Jeux"),
+    SYSTEM("Système")
+}
+
 data class AppEntry(
     val packageName: String,
     val activityName: String,
     val label: String,
     val userHandle: UserHandle,
+    val category: AppCategory = AppCategory.TOOLS,
     val normalizedLabel: String = SearchMatcher.normalize(label),
     val firstLetter: String = computeFirstLetter(label)
 ) {
@@ -28,6 +38,24 @@ data class AppEntry(
     }
 }
 
+data class AppFolder(
+    val id: String,
+    val name: String,
+    val appKeys: List<String>
+)
+
+sealed class HomeItem {
+    abstract val stableId: String
+
+    data class App(val entry: AppEntry) : HomeItem() {
+        override val stableId: String get() = "app:${entry.componentKey}"
+    }
+
+    data class Folder(val folder: AppFolder, val apps: List<AppEntry>) : HomeItem() {
+        override val stableId: String get() = "folder:${folder.id}"
+    }
+}
+
 object SearchMatcher {
     private val DIACRITICS = Regex("\\p{InCombiningDiacriticalMarks}+")
 
@@ -38,8 +66,7 @@ object SearchMatcher {
 
     /**
      * Scores a candidate app label against a normalized query.
-     * Higher score = better match; null = no match.
-     * Priority: exact > prefix > word-boundary > acronym > substring.
+     * Priority: exact > prefix > word-boundary > acronym > substring > package.
      */
     fun score(normalizedLabel: String, normalizedQuery: String, packageName: String = ""): Int? {
         if (normalizedQuery.isEmpty()) return 0
@@ -51,12 +78,10 @@ object SearchMatcher {
         val words = normalizedLabel.split(' ', '-', '_', '.')
             .filter { it.isNotEmpty() }
 
-        // Word-start match (e.g. "store" matches "Play Store")
         if (words.any { it.startsWith(normalizedQuery) }) {
             return 600 - normalizedLabel.length.coerceAtMost(150)
         }
 
-        // Acronym match (e.g. "ps" matches "Play Store", "wa" matches "WhatsApp")
         if (normalizedQuery.length >= 2 && words.size >= normalizedQuery.length) {
             val acronym = words.map { it.first() }.joinToString("")
             if (acronym.startsWith(normalizedQuery)) {
@@ -64,13 +89,11 @@ object SearchMatcher {
             }
         }
 
-        // Substring match
         val idx = normalizedLabel.indexOf(normalizedQuery)
         if (idx >= 0) {
             return 300 - idx.coerceAtMost(100)
         }
 
-        // Package fallback (e.g. "miui" or "chrome")
         if (packageName.isNotEmpty() && packageName.lowercase(Locale.ROOT).contains(normalizedQuery)) {
             return 100
         }

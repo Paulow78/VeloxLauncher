@@ -18,14 +18,14 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
 /**
- * 120Hz-optimized RecyclerView adapter using DiffUtil + in-memory LRU icon cache
- * and smooth press feedback with zero main-thread I/O.
+ * 120Hz-optimized RecyclerView adapter for the App Drawer & Folder overlays.
  */
 class AppGridAdapter(
     private val repository: AppRepository,
     private val scope: CoroutineScope,
     private val themedContext: Context,
     private var showLabels: Boolean = true,
+    private var iconSizeDp: Int = 50,
     private val onAppClick: (AppEntry) -> Unit,
     private val onAppLongClick: (AppEntry) -> Unit
 ) : ListAdapter<AppEntry, AppGridAdapter.AppViewHolder>(DiffCallback) {
@@ -37,6 +37,13 @@ class AppGridAdapter(
     fun setShowLabels(show: Boolean) {
         if (showLabels != show) {
             showLabels = show
+            notifyDataSetChanged()
+        }
+    }
+
+    fun setIconSizeDp(dp: Int) {
+        if (iconSizeDp != dp) {
+            iconSizeDp = dp
             notifyDataSetChanged()
         }
     }
@@ -66,15 +73,12 @@ class AppGridAdapter(
         private var boundKey: String? = null
 
         init {
-            // Subtle 120Hz press scale animation
             itemView.setOnTouchListener { v, event ->
                 when (event.actionMasked) {
-                    MotionEvent.ACTION_DOWN -> {
-                        v.animate().scaleX(0.92f).scaleY(0.92f).setDuration(90).start()
-                    }
-                    MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
-                        v.animate().scaleX(1f).scaleY(1f).setDuration(130).start()
-                    }
+                    MotionEvent.ACTION_DOWN ->
+                        v.animate().scaleX(0.92f).scaleY(0.92f).setDuration(85).start()
+                    MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL ->
+                        v.animate().scaleX(1f).scaleY(1f).setDuration(125).start()
                 }
                 false
             }
@@ -84,6 +88,13 @@ class AppGridAdapter(
             boundKey = entry.componentKey
             labelView.text = entry.label
             labelView.visibility = if (showLabels) View.VISIBLE else View.GONE
+
+            val sizePx = (iconSizeDp * itemView.resources.displayMetrics.density).toInt()
+            if (iconView.layoutParams.width != sizePx) {
+                iconView.layoutParams.width = sizePx
+                iconView.layoutParams.height = sizePx
+                iconView.requestLayout()
+            }
 
             cancelLoad()
             val cached = repository.getCachedIcon(entry)

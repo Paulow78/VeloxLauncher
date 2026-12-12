@@ -2,9 +2,11 @@ package com.paulow.veloxlauncher.data
 
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ApplicationInfo
 import android.content.pm.LauncherActivityInfo
 import android.content.pm.LauncherApps
 import android.content.pm.PackageManager
+import android.content.pm.ShortcutInfo
 import android.graphics.Color
 import android.graphics.drawable.AdaptiveIconDrawable
 import android.graphics.drawable.ColorDrawable
@@ -38,8 +40,8 @@ class AppRepository(
     private val launcherApps = context.getSystemService(Context.LAUNCHER_APPS_SERVICE) as LauncherApps
     private val userManager = context.getSystemService(Context.USER_SERVICE) as UserManager
 
-    // In-memory LRU cache to eliminate IPC / disk icon loading during 120Hz scrolling
-    private val iconCache = LruCache<String, Drawable>(180)
+    // In-memory LRU cache to keep 120Hz scrolling completely free of disk/IPC I/O
+    private val iconCache = LruCache<String, Drawable>(200)
     private val activityInfoMap = HashMap<String, LauncherActivityInfo>(128)
 
     private val _allApps = MutableStateFlow<List<AppEntry>>(emptyList())
@@ -60,7 +62,6 @@ class AppRepository(
         try {
             launcherApps.registerCallback(callback)
         } catch (_: Throwable) {
-            // Ignore on restricted environments
         }
         refreshApps()
     }
@@ -79,6 +80,7 @@ class AppRepository(
             val collator = Collator.getInstance(Locale.getDefault()).apply {
                 strength = Collator.PRIMARY
             }
+            val customLabels = prefs.getCustomLabels()
             val loadedMap = LinkedHashMap<String, AppEntry>(128)
             val infoMap = HashMap<String, LauncherActivityInfo>(128)
             val selfPkg = context.packageName
@@ -89,7 +91,7 @@ class AppRepository(
                 listOf(Process.myUserHandle())
             }
 
-            // Primary source: LauncherApps (supports MIUI Dual Apps / work profiles)
+            // Primary source: LauncherApps (supports MIUI Dual Apps & work profiles)
             for (profile in profiles) {
                 val activities = try {
                     launcherApps.getActivityList(null, profile)
@@ -99,18 +101,22 @@ class AppRepository(
                 for (info in activities) {
                     val pkg = info.applicationInfo.packageName
                     if (pkg == selfPkg) continue
+                    val key = "$pkg/${info.name}"
+                    val defaultLabel = info.label?.toString()?.trim().orEmpty().ifEmpty { pkg }
+                    val finalLabel = customLabels[key] ?: defaultLabel
                     val entry = AppEntry(
                         packageName = pkg,
                         activityName = info.name,
-                        label = info.label?.toString()?.trim().orEmpty().ifEmpty { pkg },
-                        userHandle = info.user
+                        label = finalLabel,
+                        userHandle = info.user,
+                        category = classifyApp(info.applicationInfo, pkg)
                     )
-                    loadedMap[entry.componentKey] = entry
-                    infoMap[entry.componentKey] = info
+                    loadedMap[key] = entry
+                    infoMap[key] = info
                 }
             }
 
-            // Fallback via standard <queries> MAIN/LAUNCHER intent (works even before set as default Home)
+            // Standard <queries> MAIN/LAUNCHER fallback (works even before set as default launcher)
             val mainIntent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
             val pm = context.packageManager
             val resolved = try {
@@ -130,12 +136,14 @@ class AppRepository(
                 if (pkg == selfPkg) continue
                 val key = "$pkg/${actInfo.name}"
                 if (key !in loadedMap) {
-                    val label = ri.loadLabel(pm)?.toString()?.trim().orEmpty().ifEmpty { pkg }
+                    val defaultLabel = ri.loadLabel(pm)?.toString()?.trim().orEmpty().ifEmpty { pkg }
+                    val finalLabel = customLabels[key] ?: defaultLabel
                     loadedMap[key] = AppEntry(
                         packageName = pkg,
                         activityName = actInfo.name,
-                        label = label,
-                        userHandle = myUser
+                        label = finalLabel,
+                        userHandle = myUser,
+                        category = classifyApp(actInfo.applicationInfo, pkg)
                     )
                 }
             }
@@ -154,15 +162,54 @@ class AppRepository(
             _allApps.value = loaded
             _revision.value++
 
-            // Warm up icon cache for home and dock apps on background thread
-            val priorityKeys = (prefs.getDockKeys() + prefs.getPinnedHomeKeys()).toSet()
+            // Warm up icon cache for Home, Dock, and Folders off main thread
+            val folderKeys = prefs.getFolders().flatMap { it.appKeys }
+            val priorityKeys = (prefs.getDockKeys() + prefs.getPinnedHomeKeys() + folderKeys).toSet()
             loaded.filter { it.componentKey in priorityKeys }.forEach { loadIconSync(it, context) }
         }
     }
 
-    /**
-     * Automatically populates sensible Dock & Home favorites matching stock Redmi/MIUI 14 & Google apps.
-     */
+    private fun classifyApp(appInfo: ApplicationInfo?, pkg: String): AppCategory {
+        val lower = pkg.lowercase(Locale.ROOT)
+        if (appInfo != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            when (appInfo.category) {
+                ApplicationInfo.CATEGORY_GAME -> return AppCategory.GAMES
+                ApplicationInfo.CATEGORY_SOCIAL -> return AppCategory.SOCIAL
+                ApplicationInfo.CATEGORY_AUDIO,
+                ApplicationInfo.CATEGORY_VIDEO,
+                ApplicationInfo.CATEGORY_IMAGE -> return AppCategory.MEDIA
+                ApplicationInfo.CATEGORY_PRODUCTIVITY,
+                ApplicationInfo.CATEGORY_MAPS,
+                ApplicationInfo.CATEGORY_NEWS -> return AppCategory.TOOLS
+            }
+        }
+        return when {
+            lower.contains("whatsapp") || lower.contains("telegram") || lower.contains("instagram") ||
+                lower.contains("snapchat") || lower.contains("facebook") || lower.contains("messenger") ||
+                lower.contains("discord") || lower.contains("twitter") || lower.contains("tiktok") ||
+                lower.contains("messaging") || lower.contains("mms") || lower.contains("dialer") ||
+                lower.contains("contacts") || lower.contains("signal") || lower.contains("linkedin") ||
+                lower.contains("reddit") || lower.contains("gmail") || lower.contains(".gm") -> AppCategory.SOCIAL
+
+            lower.contains("youtube") || lower.contains("spotify") || lower.contains("netflix") ||
+                lower.contains("gallery") || lower.contains("photos") || lower.contains("camera") ||
+                lower.contains("music") || lower.contains("player") || lower.contains("twitch") ||
+                lower.contains("disney") || lower.contains("primevideo") || lower.contains("deezer") ||
+                lower.contains("podcast") || lower.contains("vlc") -> AppCategory.MEDIA
+
+            lower.contains("game") || lower.contains("supercell") || lower.contains("roblox") ||
+                lower.contains("minecraft") || lower.contains("epicgames") || lower.contains("chess") -> AppCategory.GAMES
+
+            lower == "com.android.settings" || lower.contains("securitycenter") ||
+                lower.contains("updater") || lower.contains("miui.backup") ||
+                lower.contains("vending") || lower.contains("android.theme") ||
+                (appInfo != null && (appInfo.flags and ApplicationInfo.FLAG_SYSTEM) != 0 &&
+                    (lower.startsWith("com.miui.") || lower.startsWith("com.xiaomi."))) -> AppCategory.SYSTEM
+
+            else -> AppCategory.TOOLS
+        }
+    }
+
     private fun seedRedmiDefaults(apps: List<AppEntry>) {
         fun findByPackages(vararg candidates: String): AppEntry? {
             for (pkg in candidates) {
@@ -260,6 +307,37 @@ class AppRepository(
         return LayerDrawable(arrayOf(bg, insetFg))
     }
 
+    /**
+     * Loads native Android App Shortcuts (dynamic + manifest) when Velox is the default launcher.
+     */
+    fun getShortcutsForApp(entry: AppEntry): List<ShortcutInfo> {
+        return try {
+            if (!launcherApps.hasShortcutHostPermission()) return emptyList()
+            val query = LauncherApps.ShortcutQuery().apply {
+                setPackage(entry.packageName)
+                setQueryFlags(
+                    LauncherApps.ShortcutQuery.FLAG_MATCH_DYNAMIC or
+                        LauncherApps.ShortcutQuery.FLAG_MATCH_MANIFEST
+                )
+            }
+            launcherApps.getShortcuts(query, entry.userHandle)
+                ?.filter { !it.shortLabel.isNullOrBlank() }
+                ?.take(4)
+                ?: emptyList()
+        } catch (_: Throwable) {
+            emptyList()
+        }
+    }
+
+    fun launchShortcut(shortcut: ShortcutInfo): Boolean {
+        return try {
+            launcherApps.startShortcut(shortcut, null, null)
+            true
+        } catch (_: Throwable) {
+            false
+        }
+    }
+
     fun launchApp(entry: AppEntry): Boolean {
         return try {
             launcherApps.startMainActivity(entry.componentName, entry.userHandle, null, null)
@@ -299,9 +377,19 @@ class AppRepository(
         return prefs.getDockKeys().mapNotNull { map[it] }
     }
 
-    fun getPinnedHomeApps(): List<AppEntry> {
+    fun getHomeItems(): List<HomeItem> {
         val map = _allApps.value.associateBy { it.componentKey }
-        return prefs.getPinnedHomeKeys().mapNotNull { map[it] }
+        val items = mutableListOf<HomeItem>()
+        for (folder in prefs.getFolders()) {
+            val resolved = folder.appKeys.mapNotNull { map[it] }
+            if (resolved.isNotEmpty()) {
+                items.add(HomeItem.Folder(folder, resolved))
+            }
+        }
+        for (key in prefs.getPinnedHomeKeys()) {
+            map[key]?.let { items.add(HomeItem.App(it)) }
+        }
+        return items
     }
 
     fun getMostUsedApps(limit: Int): List<AppEntry> {
@@ -314,9 +402,15 @@ class AppRepository(
             .take(limit)
     }
 
-    fun searchApps(rawQuery: String): List<AppEntry> {
+    fun searchApps(rawQuery: String, category: AppCategory = AppCategory.ALL): List<AppEntry> {
         val q = SearchMatcher.normalize(rawQuery)
-        val visible = getVisibleDrawerApps()
+        val visible = getVisibleDrawerApps().let { list ->
+            if (q.isEmpty() && category != AppCategory.ALL) {
+                list.filter { it.category == category }
+            } else {
+                list
+            }
+        }
         if (q.isEmpty()) return visible
 
         val counts = prefs.getLaunchCounts()

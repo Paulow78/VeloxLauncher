@@ -23,6 +23,17 @@ class SettingsActivity : AppCompatActivity() {
     private lateinit var prefs: LauncherPrefs
     private lateinit var repository: AppRepository
 
+    private val clockLabels = arrayOf("Pixel Minimal (gauche)", "HyperOS Centré (grand)", "Compact")
+    private val iconSizeLabels = arrayOf("Compact (44 dp)", "Standard (50 dp)", "Grand (56 dp)")
+    private val dimLabels = arrayOf("Léger (fond vif)", "Équilibré", "Sombre (haut contraste)")
+    private val doubleTapLabels = arrayOf(
+        "Recherche instantanée",
+        "Écran Veille AMOLED Noir Pur",
+        "Volet de notifications",
+        "Ouvrir l'Appareil photo",
+        "Désactivé"
+    )
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         WindowCompat.setDecorFitsSystemWindows(window, false)
@@ -43,14 +54,48 @@ class SettingsActivity : AppCompatActivity() {
         binding.btnBack.setOnClickListener { finish() }
         binding.versionBadge.text = "v${BuildConfig.VERSION_NAME}"
 
+        setupButtonlessGesturesSection()
         setupMiuiAssistantActions()
-        setupSwitches()
+        setupVisualPickersAndSwitches()
+        setupBehaviorControls()
         setupManagementActions()
     }
 
     override fun onResume() {
         super.onResume()
         refreshLiveStatuses()
+    }
+
+    private fun setupButtonlessGesturesSection() {
+        binding.switchImmersive.isChecked = prefs.immersiveFullscreen
+        binding.switchImmersive.setOnCheckedChangeListener { _, checked ->
+            prefs.immersiveFullscreen = checked
+        }
+
+        binding.switchGesturePill.isChecked = prefs.showGesturePill
+        binding.switchGesturePill.setOnCheckedChangeListener { _, checked ->
+            prefs.showGesturePill = checked
+        }
+
+        binding.rowMiuiFsgGuide.setOnClickListener {
+            showMiuiFullscreenGestureGuide()
+        }
+    }
+
+    private fun showMiuiFullscreenGestureGuide() {
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.miui_fsg_dialog_title)
+            .setMessage(R.string.miui_fsg_dialog_message)
+            .setPositiveButton(R.string.btn_copy_enable_cmd) { _, _ ->
+                MiuiHelper.copyToClipboard(this, "MIUI FSG Enable", MiuiHelper.ADB_HIDE_NAVBAR_CMD)
+                Toast.makeText(this, R.string.cmd_copied, Toast.LENGTH_SHORT).show()
+            }
+            .setNeutralButton(R.string.btn_copy_restore_cmd) { _, _ ->
+                MiuiHelper.copyToClipboard(this, "MIUI FSG Restore", MiuiHelper.ADB_RESTORE_NAVBAR_CMD)
+                Toast.makeText(this, R.string.cmd_copied, Toast.LENGTH_SHORT).show()
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
     }
 
     private fun setupMiuiAssistantActions() {
@@ -65,10 +110,53 @@ class SettingsActivity : AppCompatActivity() {
         }
     }
 
-    private fun setupSwitches() {
+    private fun setupVisualPickersAndSwitches() {
+        binding.subClockStyle.text = clockLabels[prefs.clockStyle]
+        binding.rowClockStyle.setOnClickListener {
+            MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.pref_clock_style)
+                .setSingleChoiceItems(clockLabels, prefs.clockStyle) { dlg, which ->
+                    prefs.clockStyle = which
+                    binding.subClockStyle.text = clockLabels[which]
+                    dlg.dismiss()
+                }
+                .show()
+        }
+
+        binding.subIconSize.text = iconSizeLabels[prefs.iconSizeMode]
+        binding.rowIconSize.setOnClickListener {
+            MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.pref_icon_size)
+                .setSingleChoiceItems(iconSizeLabels, prefs.iconSizeMode) { dlg, which ->
+                    prefs.iconSizeMode = which
+                    binding.subIconSize.text = iconSizeLabels[which]
+                    dlg.dismiss()
+                }
+                .show()
+        }
+
+        binding.subWallpaperDim.text = dimLabels[prefs.wallpaperDimLevel]
+        binding.rowWallpaperDim.setOnClickListener {
+            MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.pref_wallpaper_dim)
+                .setSingleChoiceItems(dimLabels, prefs.wallpaperDimLevel) { dlg, which ->
+                    prefs.wallpaperDimLevel = which
+                    binding.subWallpaperDim.text = dimLabels[which]
+                    dlg.dismiss()
+                }
+                .show()
+        }
+
         binding.switchAmoled.isChecked = prefs.amoledMode
         binding.switchAmoled.setOnCheckedChangeListener { _, checked ->
             prefs.amoledMode = checked
+        }
+
+        val supportsBlur = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+        binding.switchBlur.isEnabled = supportsBlur
+        binding.switchBlur.isChecked = supportsBlur && prefs.blurEnabled
+        binding.switchBlur.setOnCheckedChangeListener { _, checked ->
+            prefs.blurEnabled = checked
         }
 
         val supportsMono = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
@@ -94,6 +182,25 @@ class SettingsActivity : AppCompatActivity() {
             prefs.gridColumns = if (checked) 5 else 4
         }
 
+        binding.switchCategories.isChecked = prefs.showDrawerCategories
+        binding.switchCategories.setOnCheckedChangeListener { _, checked ->
+            prefs.showDrawerCategories = checked
+        }
+    }
+
+    private fun setupBehaviorControls() {
+        binding.subDoubleTapAction.text = doubleTapLabels[prefs.doubleTapAction]
+        binding.rowDoubleTapAction.setOnClickListener {
+            MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.pref_double_tap_action)
+                .setSingleChoiceItems(doubleTapLabels, prefs.doubleTapAction) { dlg, which ->
+                    prefs.doubleTapAction = which
+                    binding.subDoubleTapAction.text = doubleTapLabels[which]
+                    dlg.dismiss()
+                }
+                .show()
+        }
+
         binding.switchAutoKeyboard.isChecked = prefs.autoKeyboard
         binding.switchAutoKeyboard.setOnCheckedChangeListener { _, checked ->
             prefs.autoKeyboard = checked
@@ -102,11 +209,6 @@ class SettingsActivity : AppCompatActivity() {
         binding.switchAutoLaunch.isChecked = prefs.autoLaunchSingle
         binding.switchAutoLaunch.setOnCheckedChangeListener { _, checked ->
             prefs.autoLaunchSingle = checked
-        }
-
-        binding.switchDoubleTapLock.isChecked = prefs.doubleTapLock
-        binding.switchDoubleTapLock.setOnCheckedChangeListener { _, checked ->
-            prefs.doubleTapLock = checked
         }
 
         binding.switchSwipeDownNotif.isChecked = prefs.swipeDownNotifications
@@ -131,14 +233,27 @@ class SettingsActivity : AppCompatActivity() {
                     remaining.remove(target.componentKey)
                     prefs.setHiddenKeys(remaining)
                     repository.notifyLayoutChanged()
-                    Toast.makeText(
-                        this,
-                        "${target.label} restaurée",
-                        Toast.LENGTH_SHORT
-                    ).show()
+                    Toast.makeText(this, "${target.label} restaurée", Toast.LENGTH_SHORT).show()
                 }
                 .setNegativeButton(R.string.cancel, null)
                 .show()
+        }
+
+        binding.rowExportBackup.setOnClickListener {
+            val json = prefs.exportBackupJson()
+            MiuiHelper.copyToClipboard(this, "Velox Backup JSON", json)
+            Toast.makeText(this, R.string.backup_exported, Toast.LENGTH_SHORT).show()
+        }
+
+        binding.rowImportBackup.setOnClickListener {
+            val raw = MiuiHelper.readClipboardText(this).orEmpty()
+            if (raw.isNotBlank() && prefs.importBackupJson(raw)) {
+                repository.refreshApps()
+                Toast.makeText(this, R.string.backup_imported, Toast.LENGTH_SHORT).show()
+                recreate()
+            } else {
+                Toast.makeText(this, R.string.backup_import_error, Toast.LENGTH_LONG).show()
+            }
         }
 
         binding.rowResetLayout.setOnClickListener {
@@ -157,6 +272,14 @@ class SettingsActivity : AppCompatActivity() {
             if (isDefault) R.string.pref_default_launcher_ok else R.string.pref_default_launcher_off
         )
 
+        val isFsgHidden = MiuiHelper.isMiuiSystemNavHidden(this)
+        binding.iconFsgStatus.setImageResource(
+            if (isFsgHidden) R.drawable.ic_check_circle else R.drawable.ic_warning
+        )
+        binding.subFsgStatus.setText(
+            if (isFsgHidden) R.string.pref_miui_fsg_ok else R.string.pref_miui_fsg_off
+        )
+
         val stats = MiuiHelper.readSystemStats(this)
         val locale = Locale.getDefault()
         val diag = buildString {
@@ -164,6 +287,7 @@ class SettingsActivity : AppCompatActivity() {
             appendLine("Système  : ${stats.androidVersion}")
             appendLine("Build    : ${stats.buildDisplay}")
             appendLine("Écran    : ${stats.refreshRateHz} Hz actif")
+            appendLine("Nav MIUI : ${if (isFsgHidden) "Sans boutons (global)" else "Immersif dans Velox"}")
             appendLine(
                 String.format(
                     locale,
