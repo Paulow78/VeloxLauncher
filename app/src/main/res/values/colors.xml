@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="velox_black_amoled">#000000</color>
+    <color name="velox_surface_dark">#121318</color>
+    <color name="velox_surface_card">#1C1E26</color>
+    <color name="velox_glass_dark">#B812141B</color>
+    <color name="velox_glass_pill">#CC171A23</color>
+    <color name="velox_glass_stroke">#2EFFFFFF</color>
+    <color name="velox_text_primary">#F5F7FA</color>
+    <color name="velox_text_secondary">#B0B7C6</color>
+    <color name="velox_accent_default">#7AA2F7</color>
+    <color name="velox_accent_soft">#287AA2F7</color>
+    <color name="velox_ok">#4ADE80</color>
+    <color name="velox_warn">#FBBF24</color>
+    <color name="velox_danger">#F87171</color>
+    <color name="ic_launcher_bg">#0C101C</color>
+</resources>

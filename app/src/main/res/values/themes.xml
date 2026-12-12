@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Velox.Home" parent="Theme.Material3.DynamicColors.Dark">
+        <item name="android:windowShowWallpaper">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:colorBackgroundCacheHint">@null</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+        <item name="android:enforceStatusBarContrast">false</item>
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+
+    <style name="Theme.Velox.Settings" parent="Theme.Material3.DynamicColors.Dark">
+        <item name="android:windowBackground">@color/velox_black_amoled</item>
+        <item name="android:statusBarColor">@color/velox_black_amoled</item>
+        <item name="android:navigationBarColor">@color/velox_black_amoled</item>
+        <item name="colorSurface">@color/velox_black_amoled</item>
+        <item name="colorSurfaceContainer">@color/velox_surface_dark</item>
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+</resources>

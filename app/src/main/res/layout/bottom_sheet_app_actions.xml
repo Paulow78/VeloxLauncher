@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_drawer_sheet"
+    android:orientation="vertical"
+    android:paddingHorizontal="20dp"
+    android:paddingTop="14dp"
+    android:paddingBottom="28dp">
+
+    <View
+        android:layout_width="36dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="16dp"
+        android:background="@drawable/bg_handle_pill" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingBottom="14dp">
+
+        <ImageView
+            android:id="@+id/sheetAppIcon"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:contentDescription="@null" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/sheetAppName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/velox_text_primary"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                tools:text="Appareil photo" />
+
+            <TextView
+                android:id="@+id/sheetAppPackage"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="@color/velox_text_secondary"
+                android:textSize="12sp"
+                tools:text="com.android.camera" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginBottom="8dp"
+        android:background="#1FFFFFFF" />
+
+    <TextView
+        android:id="@+id/actionPinHome"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:background="?attr/selectableItemBackground"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="8dp"
+        android:text="@string/action_pin_home"
+        android:textColor="@color/velox_text_primary"
+        android:textSize="15sp" />
+
+    <TextView
+        android:id="@+id/actionPinDock"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:background="?attr/selectableItemBackground"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="8dp"
+        android:text="@string/action_pin_dock"
+        android:textColor="@color/velox_text_primary"
+        android:textSize="15sp" />
+
+    <TextView
+        android:id="@+id/actionHideApp"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:background="?attr/selectableItemBackground"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="8dp"
+        android:text="@string/action_hide_app"
+        android:textColor="@color/velox_text_primary"
+        android:textSize="15sp" />
+
+    <TextView
+        android:id="@+id/actionAppInfo"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:background="?attr/selectableItemBackground"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="8dp"
+        android:text="@string/action_app_info"
+        android:textColor="@color/velox_text_primary"
+        android:textSize="15sp" />
+
+    <TextView
+        android:id="@+id/actionUninstall"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:background="?attr/selectableItemBackground"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="8dp"
+        android:text="@string/action_uninstall"
+        android:textColor="@color/velox_danger"
+        android:textSize="15sp" />
+
+</LinearLayout>

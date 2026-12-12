@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Velox Launcher</string>
+    <string name="settings_title">Paramètres Velox</string>
+
+    <!-- Accessibility -->
+    <string name="accessibility_service_label">Velox – Gestes MIUI (Verrouillage &amp; Notifications)</string>
+    <string name="accessibility_service_description">Utilisé uniquement pour verrouiller l\'écran au double-tap (tout en conservant le déverrouillage par empreinte) et abaisser le volet de notifications au glissement vers le bas. Aucune donnée personnelle n\'est lue ni collectée.</string>
+
+    <!-- Home & Search -->
+    <string name="search_hint">Rechercher une appli…</string>
+    <string name="drawer_search_hint">Taper pour lancer instantanément…</string>
+    <string name="most_used_label">Fréquentes</string>
+    <string name="all_apps_label">Toutes les applis</string>
+    <string name="no_results">Aucune application trouvée</string>
+    <string name="home_empty_hint">Glissez vers le haut pour ouvrir vos applis.\nAppui long sur une icône pour l\'épingler ici.</string>
+
+    <!-- Widget -->
+    <string name="storage_label">Stockage</string>
+    <string name="ram_label">RAM libre</string>
+    <string name="battery_charging">En charge</string>
+    <string name="storage_low_warning">Stockage 64 Go presque plein</string>
+
+    <!-- Context Menus -->
+    <string name="action_pin_home">Épingler sur l\'accueil</string>
+    <string name="action_unpin_home">Retirer de l\'accueil</string>
+    <string name="action_pin_dock">Ajouter au dock</string>
+    <string name="action_unpin_dock">Retirer du dock</string>
+    <string name="action_hide_app">Masquer du tiroir</string>
+    <string name="action_unhide_app">Afficher dans le tiroir</string>
+    <string name="action_app_info">Infos de l\'application</string>
+    <string name="action_uninstall">Désinstaller</string>
+    <string name="action_change_wallpaper">Fond d\'écran</string>
+    <string name="action_launcher_settings">Paramètres Velox</string>
+    <string name="action_miui_assistant">Assistant MIUI 14</string>
+
+    <!-- Gestures feedback -->
+    <string name="accessibility_needed_title">Activer les gestes natifs</string>
+    <string name="accessibility_needed_message">Pour verrouiller l\'écran au double-tap (sans désactiver votre empreinte latérale) et ouvrir le volet de notifications sur MIUI 14, activez le service d\'accessibilité Velox.</string>
+    <string name="open_accessibility_settings">Ouvrir Accessibilité</string>
+    <string name="cancel">Annuler</string>
+    <string name="dock_full_message">Le dock est limité à 5 icônes. Retirez-en une d\'abord.</string>
+    <string name="pinned_to_home">Épinglée sur l\'accueil</string>
+    <string name="removed_from_home">Retirée de l\'accueil</string>
+    <string name="pinned_to_dock">Ajoutée au dock</string>
+    <string name="removed_from_dock">Retirée du dock</string>
+    <string name="app_hidden_toast">Application masquée (récupérable dans Paramètres)</string>
+
+    <!-- Settings sections -->
+    <string name="section_miui">Assistant Redmi Note 10 Pro &amp; MIUI 14</string>
+    <string name="section_appearance">Apparence &amp; AMOLED 120 Hz</string>
+    <string name="section_behavior">Recherche &amp; Gestes</string>
+    <string name="section_hidden">Applications masquées</string>
+    <string name="section_diagnostics">Diagnostic matériel</string>
+
+    <string name="pref_default_launcher">Lanceur par défaut</string>
+    <string name="pref_default_launcher_ok">Velox est actif par défaut</string>
+    <string name="pref_default_launcher_off">Appuyez pour définir Velox par défaut</string>
+
+    <string name="pref_accessibility">Gestes Double-Tap &amp; Notifications</string>
+    <string name="pref_accessibility_ok">Service actif (empreinte préservée)</string>
+    <string name="pref_accessibility_off">Appuyez pour activer dans Accessibilité</string>
+
+    <string name="pref_miui_autostart">Démarrage automatique MIUI</string>
+    <string name="pref_miui_autostart_desc">Empêche MIUI 14 de fermer Velox après un redémarrage</string>
+
+    <string name="pref_miui_battery">Économiseur de batterie MIUI</string>
+    <string name="pref_miui_battery_desc">Choisissez « Pas de restrictions » pour zéro rechargement</string>
+
+    <string name="miui_gesture_note">Note MIUI 14.0.9 : Xiaomi bloque les gestes système plein écran avec les lanceurs tiers. Velox compense avec ses gestes natifs (glisser bas = notifications, double-tap = verrouillage, glisser haut = tiroir) et s\'intègre proprement avec les 3 boutons.</string>
+
+    <string name="pref_amoled_mode">Mode Noir Pur AMOLED</string>
+    <string name="pref_amoled_mode_desc">Fond #000000 pur pour économiser la batterie de la dalle AMOLED 120 Hz</string>
+
+    <string name="pref_monochrome_icons">Icônes thématiques Material You</string>
+    <string name="pref_monochrome_icons_desc">Utilise les icônes monochromes Android 13 teintées selon le fond d\'écran</string>
+
+    <string name="pref_show_labels">Afficher les noms sur l\'accueil</string>
+    <string name="pref_show_labels_desc">Masquer pour un look encore plus épuré</string>
+
+    <string name="pref_show_system_stats">Widget Stockage 64 Go &amp; RAM</string>
+    <string name="pref_show_system_stats_desc">Affiche batterie, stockage libre et RAM sur l\'accueil</string>
+
+    <string name="pref_grid_columns">Grille d\'icônes (5 colonnes)</string>
+    <string name="pref_grid_columns_desc">Activé : 5 colonnes • Désactivé : 4 colonnes</string>
+
+    <string name="pref_auto_keyboard">Clavier auto à l\'ouverture du tiroir</string>
+    <string name="pref_auto_keyboard_desc">Tapez immédiatement pour trouver une application</string>
+
+    <string name="pref_auto_launch_single">Lancement auto si 1 seul résultat</string>
+    <string name="pref_auto_launch_single_desc">Ouvre instantanément l\'appli dès que la recherche est unique</string>
+
+    <string name="pref_double_tap_lock">Double-tap pour verrouiller l\'écran</string>
+    <string name="pref_double_tap_lock_desc">Tapotez 2 fois sur un espace libre de l\'accueil</string>
+
+    <string name="pref_swipe_down_notif">Glisser vers le bas = Notifications</string>
+    <string name="pref_swipe_down_notif_desc">Abaisse le centre de notifications d\'un geste</string>
+
+    <string name="pref_manage_hidden">Gérer les applications masquées</string>
+    <string name="no_hidden_apps">Aucune application masquée</string>
+    <string name="reset_home_layout">Réinitialiser l\'accueil par défaut</string>
+    <string name="reset_done">Disposition réinitialisée</string>
+</resources>
