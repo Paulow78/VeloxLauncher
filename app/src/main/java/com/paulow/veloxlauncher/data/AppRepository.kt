@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.LauncherActivityInfo
 import android.content.pm.LauncherApps
+import android.content.pm.PackageManager
 import android.graphics.Color
 import android.graphics.drawable.AdaptiveIconDrawable
 import android.graphics.drawable.ColorDrawable
@@ -12,6 +13,7 @@ import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.InsetDrawable
 import android.graphics.drawable.LayerDrawable
 import android.os.Build
+import android.os.Process
 import android.os.UserHandle
 import android.os.UserManager
 import android.util.LruCache
@@ -77,16 +79,17 @@ class AppRepository(
             val collator = Collator.getInstance(Locale.getDefault()).apply {
                 strength = Collator.PRIMARY
             }
-            val loaded = mutableListOf<AppEntry>()
+            val loadedMap = LinkedHashMap<String, AppEntry>(128)
             val infoMap = HashMap<String, LauncherActivityInfo>(128)
             val selfPkg = context.packageName
 
             val profiles = try {
                 userManager.userProfiles
             } catch (_: Throwable) {
-                listOf(android.os.Process.myUserHandle())
+                listOf(Process.myUserHandle())
             }
 
+            // Primary source: LauncherApps (supports MIUI Dual Apps / work profiles)
             for (profile in profiles) {
                 val activities = try {
                     launcherApps.getActivityList(null, profile)
@@ -95,7 +98,6 @@ class AppRepository(
                 }
                 for (info in activities) {
                     val pkg = info.applicationInfo.packageName
-                    // Hide Velox itself from the app drawer to keep it clean like Pixel Launcher
                     if (pkg == selfPkg) continue
                     val entry = AppEntry(
                         packageName = pkg,
@@ -103,12 +105,42 @@ class AppRepository(
                         label = info.label?.toString()?.trim().orEmpty().ifEmpty { pkg },
                         userHandle = info.user
                     )
-                    loaded.add(entry)
+                    loadedMap[entry.componentKey] = entry
                     infoMap[entry.componentKey] = info
                 }
             }
 
-            loaded.sortWith { a, b -> collator.compare(a.label, b.label) }
+            // Fallback via standard <queries> MAIN/LAUNCHER intent (works even before set as default Home)
+            val mainIntent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
+            val pm = context.packageManager
+            val resolved = try {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    pm.queryIntentActivities(mainIntent, PackageManager.ResolveInfoFlags.of(0L))
+                } else {
+                    @Suppress("DEPRECATION")
+                    pm.queryIntentActivities(mainIntent, 0)
+                }
+            } catch (_: Throwable) {
+                emptyList()
+            }
+            val myUser = Process.myUserHandle()
+            for (ri in resolved) {
+                val actInfo = ri.activityInfo ?: continue
+                val pkg = actInfo.packageName ?: continue
+                if (pkg == selfPkg) continue
+                val key = "$pkg/${actInfo.name}"
+                if (key !in loadedMap) {
+                    val label = ri.loadLabel(pm)?.toString()?.trim().orEmpty().ifEmpty { pkg }
+                    loadedMap[key] = AppEntry(
+                        packageName = pkg,
+                        activityName = actInfo.name,
+                        label = label,
+                        userHandle = myUser
+                    )
+                }
+            }
+
+            val loaded = loadedMap.values.sortedWith { a, b -> collator.compare(a.label, b.label) }
 
             synchronized(activityInfoMap) {
                 activityInfoMap.clear()
@@ -122,7 +154,7 @@ class AppRepository(
             _allApps.value = loaded
             _revision.value++
 
-            // Warm up icon cache for home, dock, and top apps on background thread
+            // Warm up icon cache for home and dock apps on background thread
             val priorityKeys = (prefs.getDockKeys() + prefs.getPinnedHomeKeys()).toSet()
             loaded.filter { it.componentKey in priorityKeys }.forEach { loadIconSync(it, context) }
         }
@@ -187,9 +219,13 @@ class AppRepository(
 
         val info = synchronized(activityInfoMap) { activityInfoMap[entry.componentKey] }
         val rawIcon: Drawable = try {
-            info?.getBadgedIcon(0) ?: context.packageManager.getApplicationIcon(entry.packageName)
+            info?.getBadgedIcon(0) ?: context.packageManager.getActivityIcon(entry.componentName)
         } catch (_: Throwable) {
-            ColorDrawable(Color.DKGRAY)
+            try {
+                context.packageManager.getApplicationIcon(entry.packageName)
+            } catch (_: Throwable) {
+                ColorDrawable(Color.DKGRAY)
+            }
         }
 
         val finalIcon = if (useMono && rawIcon is AdaptiveIconDrawable) {

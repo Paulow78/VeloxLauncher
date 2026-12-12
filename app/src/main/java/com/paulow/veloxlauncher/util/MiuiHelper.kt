@@ -15,7 +15,6 @@ import android.provider.CalendarContract
 import android.provider.Settings
 import android.view.Display
 import android.view.WindowManager
-import com.paulow.veloxlauncher.service.VeloxAccessibilityService
 import kotlin.math.roundToInt
 
 data class SystemStats(
@@ -25,7 +24,7 @@ data class SystemStats(
     val ramFreeGb: Double,
     val ramTotalGb: Double,
     val refreshRateHz: Int,
-    val miuiVersion: String?,
+    val buildDisplay: String,
     val deviceModel: String,
     val androidVersion: String
 )
@@ -54,10 +53,6 @@ object MiuiHelper {
             Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)
         )
         launchFirstAvailable(context, candidates)
-    }
-
-    fun openAccessibilitySettings(context: Context) {
-        launchFirstAvailable(context, listOf(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)))
     }
 
     /**
@@ -145,16 +140,8 @@ object MiuiHelper {
         launchFirstAvailable(context, listOf(appDetailsIntent(packageName)))
     }
 
-    fun requestUninstall(context: Context, packageName: String) {
-        val intent = Intent(Intent.ACTION_DELETE, Uri.parse("package:$packageName"))
-        launchFirstAvailable(context, listOf(intent))
-    }
-
     @SuppressLint("WrongConstant", "PrivateApi")
     fun expandNotificationShade(context: Context): Boolean {
-        if (VeloxAccessibilityService.expandNotifications()) {
-            return true
-        }
         return try {
             val sbService = context.getSystemService("statusbar") ?: return false
             val sbManager = Class.forName("android.app.StatusBarManager")
@@ -170,7 +157,7 @@ object MiuiHelper {
         val statFs = StatFs(Environment.getDataDirectory().path)
         val totalBytes = statFs.totalBytes.toDouble()
         val availBytes = statFs.availableBytes.toDouble()
-        val gb = 1_000_000_000.0 // Match Android / MIUI decimal GB display
+        val gb = 1_000_000_000.0
         val storageTotalGb = totalBytes / gb
         val storageFreeGb = availBytes / gb
         val usedPct = if (totalBytes > 0) (((totalBytes - availBytes) / totalBytes) * 100.0).roundToInt() else 0
@@ -201,27 +188,10 @@ object MiuiHelper {
             ramFreeGb = ramFreeGb,
             ramTotalGb = ramTotalGb,
             refreshRateHz = hz,
-            miuiVersion = readMiuiVersion(),
+            buildDisplay = Build.DISPLAY.ifBlank { Build.VERSION.INCREMENTAL },
             deviceModel = "${Build.MANUFACTURER} ${Build.MODEL}",
             androidVersion = "Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})"
         )
-    }
-
-    @SuppressLint("PrivateApi")
-    fun readMiuiVersion(): String? {
-        return try {
-            val sp = Class.forName("android.os.SystemProperties")
-            val get = sp.getMethod("get", String::class.java)
-            val versionName = (get.invoke(null, "ro.miui.ui.version.name") as? String)?.trim()
-            val incremental = (get.invoke(null, "ro.build.version.incremental") as? String)?.trim()
-            when {
-                !versionName.isNullOrEmpty() && !incremental.isNullOrEmpty() -> "MIUI $versionName ($incremental)"
-                !versionName.isNullOrEmpty() -> "MIUI $versionName"
-                else -> null
-            }
-        } catch (_: Throwable) {
-            null
-        }
     }
 
     private fun appDetailsIntent(packageName: String): Intent =

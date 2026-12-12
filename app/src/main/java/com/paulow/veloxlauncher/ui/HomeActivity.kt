@@ -40,7 +40,6 @@ import com.paulow.veloxlauncher.data.AppEntry
 import com.paulow.veloxlauncher.data.AppRepository
 import com.paulow.veloxlauncher.data.LauncherPrefs
 import com.paulow.veloxlauncher.databinding.ActivityHomeBinding
-import com.paulow.veloxlauncher.service.VeloxAccessibilityService
 import com.paulow.veloxlauncher.util.MiuiHelper
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -654,28 +653,12 @@ class HomeActivity : AppCompatActivity() {
     }
 
     private fun triggerLockScreen() {
-        val locked = VeloxAccessibilityService.lockScreen()
-        if (!locked) {
-            showAccessibilityPromptDialog()
-        }
+        // Opens instant search cleanly without requiring AccessibilityService (Play Protect clean)
+        openDrawer(focusSearch = true)
     }
 
     private fun triggerNotificationShade() {
-        val ok = MiuiHelper.expandNotificationShade(this)
-        if (!ok) {
-            showAccessibilityPromptDialog()
-        }
-    }
-
-    private fun showAccessibilityPromptDialog() {
-        MaterialAlertDialogBuilder(this)
-            .setTitle(R.string.accessibility_needed_title)
-            .setMessage(R.string.accessibility_needed_message)
-            .setPositiveButton(R.string.open_accessibility_settings) { _, _ ->
-                MiuiHelper.openAccessibilitySettings(this)
-            }
-            .setNegativeButton(R.string.cancel, null)
-            .show()
+        MiuiHelper.expandNotificationShade(this)
     }
 
     private fun showHomeOptionsDialog() {
@@ -774,7 +757,7 @@ class HomeActivity : AppCompatActivity() {
 
         uninstallBtn.setOnClickListener {
             dialog.dismiss()
-            MiuiHelper.requestUninstall(this, entry.packageName)
+            MiuiHelper.openAppInfo(this, entry.packageName)
         }
 
         dialog.show()
@@ -838,9 +821,7 @@ class HomeActivity : AppCompatActivity() {
     }
 
     private fun updateSetupDotIndicator() {
-        val needsSetup = !MiuiHelper.isDefaultLauncher(this) ||
-            !VeloxAccessibilityService.isEnabled(this)
-        binding.miuiSetupDot.isVisible = needsSetup
+        binding.miuiSetupDot.isVisible = !MiuiHelper.isDefaultLauncher(this)
     }
 
     private fun openSettings() {

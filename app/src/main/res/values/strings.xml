@@ -67,7 +67,7 @@
     <string name="pref_miui_battery">Économiseur de batterie MIUI</string>
     <string name="pref_miui_battery_desc">Choisissez « Pas de restrictions » pour zéro rechargement</string>
 
-    <string name="miui_gesture_note">Note MIUI 14.0.9 : Xiaomi bloque les gestes système plein écran avec les lanceurs tiers. Velox compense avec ses gestes natifs (glisser bas = notifications, double-tap = verrouillage, glisser haut = tiroir) et s\'intègre proprement avec les 3 boutons.</string>
+    <string name="miui_gesture_note">Note MIUI 14.0.9 : Velox n\'utilise aucune permission sensible (ni Internet, ni Accessibilité) pour éviter les faux positifs Play Protect. Glissez vers le haut pour le tiroir 120 Hz, vers le bas pour les notifications, et double-tapez pour la recherche instantanée.</string>
 
     <string name="pref_amoled_mode">Mode Noir Pur AMOLED</string>
     <string name="pref_amoled_mode_desc">Fond #000000 pur pour économiser la batterie de la dalle AMOLED 120 Hz</string>
@@ -90,8 +90,8 @@
     <string name="pref_auto_launch_single">Lancement auto si 1 seul résultat</string>
     <string name="pref_auto_launch_single_desc">Ouvre instantanément l\'appli dès que la recherche est unique</string>
 
-    <string name="pref_double_tap_lock">Double-tap pour verrouiller l\'écran</string>
-    <string name="pref_double_tap_lock_desc">Tapotez 2 fois sur un espace libre de l\'accueil</string>
+    <string name="pref_double_tap_lock">Double-tap = Recherche instantanée</string>
+    <string name="pref_double_tap_lock_desc">Tapotez 2 fois sur l\'accueil pour rechercher une appli</string>
 
     <string name="pref_swipe_down_notif">Glisser vers le bas = Notifications</string>
     <string name="pref_swipe_down_notif_desc">Abaisse le centre de notifications d\'un geste</string>

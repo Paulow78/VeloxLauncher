@@ -14,7 +14,6 @@ import com.paulow.veloxlauncher.VeloxApplication
 import com.paulow.veloxlauncher.data.AppRepository
 import com.paulow.veloxlauncher.data.LauncherPrefs
 import com.paulow.veloxlauncher.databinding.ActivitySettingsBinding
-import com.paulow.veloxlauncher.service.VeloxAccessibilityService
 import com.paulow.veloxlauncher.util.MiuiHelper
 import java.util.Locale
 
@@ -57,9 +56,6 @@ class SettingsActivity : AppCompatActivity() {
     private fun setupMiuiAssistantActions() {
         binding.rowDefaultLauncher.setOnClickListener {
             MiuiHelper.openDefaultLauncherSettings(this)
-        }
-        binding.rowAccessibility.setOnClickListener {
-            MiuiHelper.openAccessibilitySettings(this)
         }
         binding.rowMiuiAutostart.setOnClickListener {
             MiuiHelper.openMiuiAutostart(this)
@@ -161,20 +157,12 @@ class SettingsActivity : AppCompatActivity() {
             if (isDefault) R.string.pref_default_launcher_ok else R.string.pref_default_launcher_off
         )
 
-        val isA11y = VeloxAccessibilityService.isEnabled(this)
-        binding.iconAccessibilityStatus.setImageResource(
-            if (isA11y) R.drawable.ic_check_circle else R.drawable.ic_warning
-        )
-        binding.subAccessibility.setText(
-            if (isA11y) R.string.pref_accessibility_ok else R.string.pref_accessibility_off
-        )
-
         val stats = MiuiHelper.readSystemStats(this)
         val locale = Locale.getDefault()
-        val miuiLine = stats.miuiVersion?.let { " • $it" } ?: ""
         val diag = buildString {
             appendLine("Appareil : ${stats.deviceModel}")
-            appendLine("Système  : ${stats.androidVersion}$miuiLine")
+            appendLine("Système  : ${stats.androidVersion}")
+            appendLine("Build    : ${stats.buildDisplay}")
             appendLine("Écran    : ${stats.refreshRateHz} Hz actif")
             appendLine(
                 String.format(

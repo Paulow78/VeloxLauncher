@@ -1,7 +1,6 @@
-# Keep AccessibilityService & Manifest-referenced components
--keep class com.paulow.veloxlauncher.service.VeloxAccessibilityService { *; }
+# Keep Manifest-referenced components
 -keep class com.paulow.veloxlauncher.VeloxApplication { *; }
 -keep class com.paulow.veloxlauncher.ui.** { *; }
 
-# Keep StatusBarManager reflection fallback safely
+# Keep StatusBarManager notification shade helper safely
 -dontwarn android.app.StatusBarManager
